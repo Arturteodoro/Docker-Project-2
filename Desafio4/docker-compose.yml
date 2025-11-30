@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  servicea:
+    build: ./servicea
+    container_name: servicea
+    ports:
+      - "5000:5000"
+    networks:
+      - desafio4-net
+
+  serviceb:
+    build: ./serviceb
+    container_name: serviceb
+    ports:
+      - "6000:6000"
+    depends_on:
+      - servicea
+    networks:
+      - desafio4-net
+
+networks:
+  desafio4-net:
+    name: desafio4-net

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: desafio2-postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: desafio2db
+    ports:
+      - "5432:5432"
+    volumes:
+      - desafio2-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  reader:
+    image: postgres:15
+    container_name: desafio2-reader
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: desafio2db
+    depends_on:
+      - postgres
+    command: >
+      bash -c "sleep 10 &&
+               psql -h postgres -U user -d desafio2db -c 'SELECT * FROM usuarios;'"
+
+volumes:
+  desafio2-data:

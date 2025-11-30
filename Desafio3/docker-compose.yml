@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  web:
+    build: ./web
+    container_name: desafio3-web
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+      - cache
+    environment:
+      - DB_HOST=db
+      - DB_NAME=desafio3db
+      - DB_USER=user
+      - DB_PASS=password
+      - CACHE_HOST=cache
+    networks:
+      - desafio3-net
+
+  db:
+    image: postgres:15
+    container_name: desafio3-db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: desafio3db
+    volumes:
+      - desafio3-data:/var/lib/postgresql/data
+    networks:
+      - desafio3-net
+
+  cache:
+    image: redis:7
+    container_name: desafio3-cache
+    networks:
+      - desafio3-net
+
+networks:
+  desafio3-net:
+    name: desafio3-net
+
+volumes:
+  desafio3-data:
